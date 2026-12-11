@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Generated build files are no longer shipped in the `fable` folder of the package
+- The package has a description instead of NuGet's placeholder
 
 ## [2.0.0] - 2026-03-20
 
