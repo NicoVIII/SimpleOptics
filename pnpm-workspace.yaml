@@ -1,4 +1,4 @@
 packages:
-  - 'tests/**'
+  - 'tests'
 allowBuilds:
   esbuild: false

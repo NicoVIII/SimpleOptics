@@ -14,8 +14,6 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(vite@7.3.8)
 
-  tests/dist/fable_modules/fable-library-js.5.8.0: {}
-
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':
