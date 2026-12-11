@@ -22,7 +22,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest]
-        dotnet: [10.0.201]
+        dotnet: [10.0.405]
         pnpm: [10.32.1]
     runs-on: ${{ matrix.os }}
 
