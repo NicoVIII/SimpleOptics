@@ -22,11 +22,7 @@ updates:
   directory: "/"
   schedule:
     interval: weekly
-  exclude-paths:
-    - "src/**"
-- package-ecosystem: "nuget"
-  directory: "/src"
-  schedule:
-    interval: weekly
   ignore:
+    # The version in src/SimpleOptics.fsproj is the package's minimum supported
+    # FSharp.Core; raising it is a breaking change, made only on purpose.
     - dependency-name: "FSharp.Core"
