@@ -28,6 +28,8 @@
     <None Include="..\README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The package's minimum supported FSharp.Core, not the toolchain's: consumers
+         need at least this. Raise it only on purpose, as a breaking change. -->
     <PackageReference Update="FSharp.Core" Version="10.0.100" />
     <PackageReference Include="Fable.Package.SDK" Version="1.4.1" PrivateAssets="all" />
   </ItemGroup>
