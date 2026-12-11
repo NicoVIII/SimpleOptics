@@ -14,6 +14,9 @@
     <RepositoryUrl>https://github.com/NicoVIII/SimpleOptics</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <FablePackageType>library</FablePackageType>
+    <!-- Only targets the tests run on -->
+    <PackageTags>fable-javascript;fable-dotnet</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Types.fs" />
@@ -23,11 +26,8 @@
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
-  <!-- Add source files to "fable" folder in Nuget package -->
-  <ItemGroup>
-    <Content Include="*.fsproj; **\*.fs; **\*.fsi" PackagePath="fable/" />
-  </ItemGroup>
   <ItemGroup>
     <PackageReference Update="FSharp.Core" Version="10.0.100" />
+    <PackageReference Include="Fable.Package.SDK" Version="1.4.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>
