@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Package tags for the supported Fable targets: JavaScript and .NET
+- Debug information embedded in the assembly
+
+### Fixed
+
+- Generated build files are no longer shipped in the `fable` folder of the package
+
 ## [2.0.0] - 2026-03-20
 
 ### Changed
