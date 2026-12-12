@@ -5,11 +5,16 @@
 # https://containers.dev/guide/dependabot
 
 version: 2
+# Majors are left out of the groups on purpose: each gets a pull request of its own.
 updates:
 - package-ecosystem: "devcontainers"
   directory: "/"
   schedule:
     interval: weekly
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
 - package-ecosystem: "github-actions"
   # "/" covers the workflows only, not the composite actions.
   directories:
@@ -17,14 +22,26 @@ updates:
     - "/.github/actions/*"
   schedule:
     interval: weekly
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
 - package-ecosystem: "npm"
   directory: "/"
   schedule:
     interval: weekly
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
 - package-ecosystem: "nuget"
   directory: "/"
   schedule:
     interval: weekly
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
   ignore:
     # The version in src/SimpleOptics.fsproj is the package's minimum supported
     # FSharp.Core; raising it is a breaking change, made only on purpose.
