@@ -13,6 +13,14 @@ I created this library to learn what optics are and how they work.
  * Lenses
  * Prisms
 
+## Installation
+
+```sh
+dotnet add package NicoVIII.SimpleOptics
+```
+
+The package targets .NET 10 and also works with [Fable](https://fable.io/) when compiling to JavaScript.
+
 ## What are optics
 
 Optics are a way to work conveniently with deeply nested data structures in an immutable way.
@@ -131,3 +139,7 @@ You can then use the defined presets. At the moment these are:
 
  * ListOptic
  * ArrayOptic
+
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/NicoVIII/SimpleOptics/blob/main/CONTRIBUTING.md) explains how to set up the repository, run the checks and land a change.
