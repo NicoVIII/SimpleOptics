@@ -1,8 +1,13 @@
 {
   "name": "simple-optics",
   "private": true,
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  },
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
     "test": "pnpm run -C tests test"
   }
 }
