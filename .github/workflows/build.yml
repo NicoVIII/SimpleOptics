@@ -19,22 +19,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Setup .NET Core
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.405
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 12.29.0
-      - name: Read tool versions from the devcontainer
-        id: versions
-        run: |
-          just=$(.github/scripts/feature-version.sh just)
-          echo "just=$just" >> "$GITHUB_OUTPUT"
-      - name: Setup just
-        uses: extractions/setup-just@v4
-        with:
-          just-version: ${{ steps.versions.outputs.just }}
+      - name: Setup toolchain
+        uses: ./.github/actions/setup-toolchain
       - name: Check
         run: just check

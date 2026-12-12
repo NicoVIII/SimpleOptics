@@ -1,0 +1,28 @@
+name: Devcontainer
+
+# The other workflows install the tools natively, so only this one notices a
+# devcontainer that no longer builds or no longer passes the checks.
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - ".devcontainer/**"
+      - ".github/workflows/devcontainer.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  devcontainer:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check inside the devcontainer
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: just check

@@ -10,12 +10,7 @@ on:
 
 jobs:
   pack:
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        dotnet: [10.0.405]
-        pnpm: [12.29.0]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Get version from tag
@@ -25,23 +20,8 @@ jobs:
         shell: bash
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Setup .NET Core
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ matrix.dotnet }}
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: ${{ matrix.pnpm }}
-      - name: Read tool versions from the devcontainer
-        id: versions
-        run: |
-          just=$(.github/scripts/feature-version.sh just)
-          echo "just=$just" >> "$GITHUB_OUTPUT"
-      - name: Setup just
-        uses: extractions/setup-just@v4
-        with:
-          just-version: ${{ steps.versions.outputs.just }}
+      - name: Setup toolchain
+        uses: ./.github/actions/setup-toolchain
       - name: Pack
         run: just pack ${{ steps.tag_name.outputs.current_version }}
       - name: Get Changelog Entry

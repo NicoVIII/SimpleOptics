@@ -11,7 +11,10 @@ updates:
   schedule:
     interval: weekly
 - package-ecosystem: "github-actions"
-  directory: "/"
+  # "/" covers the workflows only, not the composite actions.
+  directories:
+    - "/"
+    - "/.github/actions/*"
   schedule:
     interval: weekly
 - package-ecosystem: "npm"
