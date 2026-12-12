@@ -1,0 +1,38 @@
+name: Setup toolchain
+description: Install the tools at the versions devcontainer.json pins
+
+runs:
+  using: composite
+  steps:
+    - name: Read tool versions from the devcontainer
+      id: versions
+      shell: bash
+      # Assigned before they are echoed: a failing lookup inside echo would not
+      # fail the step.
+      run: |
+        dotnet=$(.github/scripts/feature-version.sh dotnet)
+        node=$(.github/scripts/feature-version.sh node)
+        pnpm=$(.github/scripts/feature-version.sh node pnpmVersion)
+        just=$(.github/scripts/feature-version.sh just)
+        {
+          echo "dotnet=$dotnet"
+          echo "node=$node"
+          echo "pnpm=$pnpm"
+          echo "just=$just"
+        } >> "$GITHUB_OUTPUT"
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: ${{ steps.versions.outputs.dotnet }}
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ steps.versions.outputs.node }}
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v6
+      with:
+        version: ${{ steps.versions.outputs.pnpm }}
+    - name: Setup just
+      uses: extractions/setup-just@v4
+      with:
+        just-version: ${{ steps.versions.outputs.just }}

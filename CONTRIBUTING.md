@@ -4,7 +4,7 @@
 
 Open the repository in its [devcontainer](https://containers.dev/). It brings every tool, installs the git hook and restores the dependencies on start.
 
-To work without it, install the .NET SDK, Node.js, pnpm, [just](https://just.systems/) and [lefthook](https://lefthook.dev/). [`devcontainer.json`](.devcontainer/devcontainer.json) and [`build.yml`](.github/workflows/build.yml) show the versions in use. Then run once:
+To work without it, install the .NET SDK, Node.js, pnpm, [just](https://just.systems/) and [lefthook](https://lefthook.dev/). [`devcontainer.json`](.devcontainer/devcontainer.json) pins the versions in use. Then run once:
 
 ```sh
 lefthook install
@@ -21,7 +21,9 @@ This checks the formatting, then runs the same tests twice: on .NET and, compile
 
 - **Formatting:** `dotnet fantomas src tests` fixes what the check reports.
 - **Pre-commit hook:** runs only the checks your staged files need, so a commit that touches only Markdown runs none.
-- **CI:** runs `just check` on every pull request.
+- **CI:** runs `just check` on every pull request, with the tool versions from `devcontainer.json`. Changes to `.devcontainer/` also run it inside the devcontainer.
+
+To update the .NET SDK, Node.js, pnpm, just or lefthook, change the version in `devcontainer.json`. CI follows it.
 
 ## Landing a change
 

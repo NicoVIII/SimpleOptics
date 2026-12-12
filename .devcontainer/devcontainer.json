@@ -1,9 +1,13 @@
 {
     "name": "F# (.NET)",
-    "image": "mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble",
+    "image": "mcr.microsoft.com/devcontainers/base:3-noble",
     "features": {
+        "ghcr.io/devcontainers/features/dotnet:2": {
+            "version": "10.0.405"
+        },
         "ghcr.io/devcontainers/features/node": {
-            "version": "lts"
+            "version": "26.15.0",
+            "pnpmVersion": "12.29.0"
         },
         "ghcr.io/nicoviii/devcontainer-features/just:0": {
             "version": "1.59.0"
@@ -24,7 +28,7 @@
                 "timheuer.nupkg-viewer"
             ],
             "settings": {
-                "FSharp.dotnetRoot": "/usr/bin"
+                "FSharp.dotnetRoot": "/usr/share/dotnet"
             }
         }
     },
