@@ -2,8 +2,13 @@
   "name": "tests",
   "private": true,
   "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  },
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
     "test": "vitest run"
   },
   "devDependencies": {
