@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-12
+
 ### Added
 
 - Package tags for the supported Fable targets: JavaScript and .NET
@@ -15,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Generated build files are no longer shipped in the `fable` folder of the package
 - The package has a description instead of NuGet's placeholder
+- README examples that did not compile, such as `Optic.set` with its arguments swapped
 
 ## [2.0.0] - 2026-03-20
 
@@ -55,7 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lens support
 - Prism support
 
-[Unreleased]: https://github.com/NicoVIII/SimpleOptics/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/NicoVIII/SimpleOptics/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/NicoVIII/SimpleOptics/releases/tag/v2.0.1
 [2.0.0]: https://github.com/NicoVIII/SimpleOptics/releases/tag/v2.0.0
 [1.0.0]: https://github.com/NicoVIII/SimpleOptics/releases/tag/v1.0.0
 [0.3.2]: https://github.com/NicoVIII/SimpleOptics/releases/tag/v0.3.2
