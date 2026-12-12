@@ -5,7 +5,8 @@
 # https://containers.dev/guide/dependabot
 
 version: 2
-# Majors are left out of the groups on purpose: each gets a pull request of its own.
+# Majors are left out of the minor-and-patch groups on purpose: each gets a pull
+# request of its own.
 updates:
 - package-ecosystem: "devcontainers"
   directory: "/"
@@ -39,6 +40,10 @@ updates:
   schedule:
     interval: weekly
   groups:
+    # These only work at matching versions, so their majors come together too.
+    # Stays first: a dependency joins the first group it matches.
+    expecto:
+      patterns: ["Expecto", "Expecto.FsCheck", "FsCheck"]
     minor-and-patch:
       patterns: ["*"]
       update-types: ["minor", "patch"]
