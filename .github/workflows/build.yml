@@ -33,5 +33,14 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           version: 12.29.0
-      - name: Run test
-        run: dotnet run test
+      - name: Read tool versions from the devcontainer
+        id: versions
+        run: |
+          just=$(.github/scripts/feature-version.sh just)
+          echo "just=$just" >> "$GITHUB_OUTPUT"
+      - name: Setup just
+        uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
+      - name: Check
+        run: just check

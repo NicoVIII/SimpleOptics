@@ -33,8 +33,17 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           version: ${{ matrix.pnpm }}
+      - name: Read tool versions from the devcontainer
+        id: versions
+        run: |
+          just=$(.github/scripts/feature-version.sh just)
+          echo "just=$just" >> "$GITHUB_OUTPUT"
+      - name: Setup just
+        uses: extractions/setup-just@v4
+        with:
+          just-version: ${{ steps.versions.outputs.just }}
       - name: Pack
-        run: dotnet run pack ${{ steps.tag_name.outputs.current_version }}
+        run: just pack ${{ steps.tag_name.outputs.current_version }}
       - name: Get Changelog Entry
         id: changelog_reader
         uses: mindsers/changelog-reader-action@v2
