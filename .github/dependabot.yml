@@ -6,12 +6,15 @@
 
 version: 2
 # Majors are left out of the minor-and-patch groups on purpose: each gets a pull
-# request of its own.
+# request of its own. The cooldown leaves time for a compromised release to be
+# noticed; security updates skip it.
 updates:
 - package-ecosystem: "devcontainers"
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
   groups:
     minor-and-patch:
       patterns: ["*"]
@@ -23,6 +26,8 @@ updates:
     - "/.github/actions/*"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
   groups:
     minor-and-patch:
       patterns: ["*"]
@@ -31,6 +36,8 @@ updates:
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
   groups:
     minor-and-patch:
       patterns: ["*"]
@@ -39,6 +46,8 @@ updates:
   directory: "/"
   schedule:
     interval: weekly
+  cooldown:
+    default-days: 7
   groups:
     # These only work at matching versions, so their majors come together too.
     # Stays first: a dependency joins the first group it matches.
