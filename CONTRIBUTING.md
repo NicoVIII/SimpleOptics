@@ -35,8 +35,9 @@ To update the .NET SDK, Node.js, pnpm, just or lefthook, change the version in `
 
 For maintainers:
 
-1. Land a pull request that turns the `Unreleased` section of `CHANGELOG.md` into `[<version>] - <date>` and opens a new, empty `Unreleased`. In the link list at the end of the file, add the new version and make `[Unreleased]` compare from it.
-2. Tag that commit on `main` as `v<version>` and push the tag. [`pack.yml`](.github/workflows/pack.yml) then packs the library and creates the GitHub release, with the changelog section as its notes and the `.nupkg` attached.
-3. Upload the `.nupkg` to [nuget.org](https://www.nuget.org/packages/NicoVIII.SimpleOptics/) by hand. The workflow does not do this.
+1. Land a pull request that sets `<Version>` in [`src/SimpleOptics.fsproj`](src/SimpleOptics.fsproj) and turns the `Unreleased` section of `CHANGELOG.md` into `[<version>] - <date>`, with a new, empty `Unreleased` above it. In the link list at the end of the file, add the new version and make `[Unreleased]` compare from it.
+2. Tag that commit on `main` as `v<version>` and push the tag. [`pack.yml`](.github/workflows/pack.yml) then publishes the package to [nuget.org](https://www.nuget.org/packages/NicoVIII.SimpleOptics/) and creates the GitHub release, with the changelog section as its notes and the `.nupkg` attached. It publishes nothing if the tag doesn't match `<Version>` or the changelog has no entries for it.
 
-`just pack <version>` builds the package locally into `pack/`.
+`just release-notes v<version>` runs that check locally and prints the notes. `just pack` builds the package into `pack/`.
+
+The workflow needs no stored API key: nuget.org accepts it through a [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) policy, which names this repository and `pack.yml`. Renaming the workflow file means updating the policy.

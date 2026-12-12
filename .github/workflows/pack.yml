@@ -1,55 +1,50 @@
 name: Pack
 
-permissions:
-  contents: write
-
 on:
   push:
     tags:
       - "v*.*.*"
 
+permissions: {}
+
 jobs:
   pack:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # log in to nuget.org through Trusted Publishing
 
     steps:
-      - name: Get version from tag
-        id: tag_name
-        run: |
-          echo ::set-output name=current_version::${GITHUB_REF#refs/tags/v}
-        shell: bash
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup toolchain
         uses: ./.github/actions/setup-toolchain
+      - name: Check tag and get release notes
+        run: just release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
       - name: Pack
-        run: just pack ${{ steps.tag_name.outputs.current_version }}
-      - name: Get Changelog Entry
-        id: changelog_reader
-        uses: mindsers/changelog-reader-action@v2
+        run: just pack
+      - name: Log in to nuget.org
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
-          version: ${{ steps.tag_name.outputs.current_version }}
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@latest
+          user: NicoVIII
+      # Before the GitHub release, and skipping a version already there, so that
+      # a run that failed halfway can be run again.
+      - name: Publish to nuget.org
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref }}
-          release_name: ${{ github.ref }}
-          body: ${{ steps.changelog_reader.outputs.changes }}
-          prerelease: ${{ steps.changelog_reader.outputs.status == 'prereleased' }}
-          draft: ${{ steps.changelog_reader.outputs.status == 'unreleased' }}
-      - name: Upload binaries to release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.ref }}
-          file: pack/*.nupkg
-          file_glob: true
-      - name: Upload license to release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.ref }}
-          file: LICENSE.txt
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: >-
+          dotnet nuget push pack/*.nupkg
+          --api-key "$NUGET_API_KEY"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ contains(github.ref_name, '-') }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" pack/*.nupkg LICENSE.txt
+          --verify-tag
+          --title "$GITHUB_REF_NAME"
+          --notes-file "$RUNNER_TEMP/release-notes.md"
+          --prerelease="$PRERELEASE"
