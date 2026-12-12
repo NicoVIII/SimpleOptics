@@ -35,7 +35,7 @@ To update the .NET SDK, Node.js, pnpm, just or lefthook, change the version in `
 
 For maintainers:
 
-1. Land a pull request that turns the `Unreleased` section of `CHANGELOG.md` into `[<version>] - <date>` and opens a new, empty `Unreleased`.
+1. Land a pull request that turns the `Unreleased` section of `CHANGELOG.md` into `[<version>] - <date>` and opens a new, empty `Unreleased`. In the link list at the end of the file, add the new version and make `[Unreleased]` compare from it.
 2. Tag that commit on `main` as `v<version>` and push the tag. [`pack.yml`](.github/workflows/pack.yml) then packs the library and creates the GitHub release, with the changelog section as its notes and the `.nupkg` attached.
 3. Upload the `.nupkg` to [nuget.org](https://www.nuget.org/packages/NicoVIII.SimpleOptics/) by hand. The workflow does not do this.
 
