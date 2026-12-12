@@ -1,8 +1,6 @@
 # SimpleOptics
 
 [![Release](https://img.shields.io/nuget/v/NicoVIII.SimpleOptics?logo=nuget&style=flat-square)](https://www.nuget.org/packages/NicoVIII.SimpleOptics/)
-[![Last commit](https://img.shields.io/github/last-commit/NicoVIII/SimpleOptics?style=flat-square)](https://github.com/NicoVIII/SimpleOptics/commits/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE.txt)
 
 This is a F# library for simple optics which is highly inspired by [Aether](https://github.com/xyncro/aether).
 I also had a look at [FSharpPlus](https://github.com/fsprojects/FSharpPlus) (but I didn't understand it tbh).
