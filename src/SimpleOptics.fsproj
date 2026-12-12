@@ -5,6 +5,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <PropertyGroup>
+    <Version>2.0.0</Version>
     <Product>NicoVIII.SimpleOptics</Product>
     <PackageId>NicoVIII.SimpleOptics</PackageId>
     <Title>SimpleOptics</Title>

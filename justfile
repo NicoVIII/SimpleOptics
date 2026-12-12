@@ -31,6 +31,10 @@ format-check:
 # everything that must pass before a commit lands
 check: format-check test
 
-# pack the NuGet package into pack/
-pack version: restore
-    dotnet pack {{ project }} -c Release -o pack /p:Version={{ version }}
+# print the changelog section for a release tag; fail if the tag is not v<declared version>
+release-notes tag:
+    @.github/scripts/release-notes.sh "{{ tag }}"
+
+# pack the NuGet package into pack/, at the version src/SimpleOptics.fsproj declares
+pack: restore
+    dotnet pack {{ project }} -c Release -o pack
