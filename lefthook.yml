@@ -5,6 +5,12 @@ glob_matcher: doublestar
 
 pre-commit:
   commands:
+    format-check:
+      glob:
+        - "{justfile,lefthook.yml}"
+        - ".config/dotnet-tools.json"
+        - "{.editorconfig,**/*.fs,**/*.fsx,**/*.fsi}"
+      run: just format-check
     test:
       glob:
         - "{justfile,lefthook.yml}"

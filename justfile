@@ -23,8 +23,13 @@ test: build
     dotnet run --project {{ test_project }}
     pnpm run test
 
+# fail if any F# file is not formatted as fantomas would format it
+format-check:
+    dotnet tool restore
+    dotnet fantomas --check src tests
+
 # everything that must pass before a commit lands
-check: test
+check: format-check test
 
 # pack the NuGet package into pack/
 pack version: restore
