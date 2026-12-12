@@ -7,15 +7,9 @@ on:
   push:
     branches:
       - "*"
-    paths:
-      - "**"
-      - "!**.md"
     tags-ignore:
       - "*"
   pull_request:
-    paths:
-      - "**"
-      - "!**.md"
 
 jobs:
   build:
