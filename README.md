@@ -34,7 +34,7 @@ type Address = {
     city: string
 }
 type User = {
-    adress: Address
+    address: Address
     phoneNumber: string
 }
 ```
@@ -54,7 +54,7 @@ With this library this looks like this:
 open SimpleOptics
 
 // user: User
-let user' = Optic.set UserOptic.city user "Berlin"
+let user' = Optic.set UserOptic.city "Berlin" user
 ```
 And this does always looks the same for more nested structures. What changes is only the optics boiler plate.
 
@@ -105,7 +105,7 @@ To combine optics you can either use the compose function from the Optic module 
 ```fsharp
 module UserOptic =
     let city = Optic.compose UserOptic.address AddressOptic.city
-    let street = UserOptic.address >-> AddressOptic.city
+    let street = UserOptic.address >-> AddressOptic.street
 ```
 
 ### Use optics
@@ -123,7 +123,7 @@ To use optics you can either use the functions from the Optic module or the equi
 
     // Map
     let user3 = Optic.map UserOptic.street (fun street -> street.ToUpper()) user
-    let user4 = UserOptic.city ^% (fun city -> city.ToUpper()) user
+    let user4 = (UserOptic.city ^% (fun city -> city.ToUpper())) user
 ```
 
 ### Presets
@@ -139,6 +139,7 @@ You can then use the defined presets. At the moment these are:
 
  * ListOptic
  * ArrayOptic
+ * MapOptic
 
 ## Contributing
 
