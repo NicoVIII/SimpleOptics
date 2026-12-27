@@ -11,14 +11,14 @@
       "integrity": "sha256:20ac718cc67e7999a9d3fbb8387f1a3a5d53ecbd41fe7c075ebadb8e9b431b17"
     },
     "ghcr.io/nicoviii/devcontainer-features/just:0": {
-      "version": "0.1.0",
-      "resolved": "ghcr.io/nicoviii/devcontainer-features/just@sha256:64ecc19b8a284a50fca91816bc7e93607c85064690ac365b00f54f3ebc5677a8",
-      "integrity": "sha256:64ecc19b8a284a50fca91816bc7e93607c85064690ac365b00f54f3ebc5677a8"
+      "version": "0.1.1",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/just@sha256:e1a0e1ceaf9a8e15bec70ccbd6d946f4388cd6963675bd9b9949a067854fe66c",
+      "integrity": "sha256:e1a0e1ceaf9a8e15bec70ccbd6d946f4388cd6963675bd9b9949a067854fe66c"
     },
     "ghcr.io/nicoviii/devcontainer-features/lefthook:0": {
-      "version": "0.1.0",
-      "resolved": "ghcr.io/nicoviii/devcontainer-features/lefthook@sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55",
-      "integrity": "sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55"
+      "version": "0.1.1",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/lefthook@sha256:f020583431a7e3e15a2a5b409e0ec1cca1d564128a2034e9981382b0802bf05e",
+      "integrity": "sha256:f020583431a7e3e15a2a5b409e0ec1cca1d564128a2034e9981382b0802bf05e"
     }
   }
 }
