@@ -28,8 +28,13 @@ format-check:
     dotnet tool restore
     dotnet fantomas --check src tests
 
+# audit the workflows, actions and Dependabot config for security problems;
+# offline, so that the result doesn't depend on the network or a token
+audit:
+    zizmor --offline --strict-collection .
+
 # everything that must pass before a commit lands
-check: format-check test
+check: audit format-check test
 
 # print the changelog section for a release tag; fail if the tag is not v<declared version>
 release-notes tag:

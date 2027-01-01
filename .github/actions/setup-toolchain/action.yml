@@ -14,25 +14,31 @@ runs:
         node=$(.github/scripts/feature-version.sh node)
         pnpm=$(.github/scripts/feature-version.sh node pnpmVersion)
         just=$(.github/scripts/feature-version.sh just)
+        zizmor=$(.github/scripts/feature-version.sh zizmor)
         {
           echo "dotnet=$dotnet"
           echo "node=$node"
           echo "pnpm=$pnpm"
           echo "just=$just"
+          echo "zizmor=$zizmor"
         } >> "$GITHUB_OUTPUT"
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v6
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         dotnet-version: ${{ steps.versions.outputs.dotnet }}
     - name: Setup Node.js
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ steps.versions.outputs.node }}
     - name: Setup pnpm
-      uses: pnpm/action-setup@v6
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       with:
         version: ${{ steps.versions.outputs.pnpm }}
     - name: Setup just
-      uses: extractions/setup-just@v4
+      uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
       with:
-        just-version: ${{ steps.versions.outputs.just }}
+        just-version: ${{ steps.versions.outputs.just }} # zizmor: ignore[unpinned-tools] the lookup fails unless devcontainer.json pins a version
+    - name: Setup zizmor
+      uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+      with:
+        tool: zizmor@${{ steps.versions.outputs.zizmor }}

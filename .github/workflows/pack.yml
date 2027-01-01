@@ -17,8 +17,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup toolchain
-        uses: ./.github/actions/setup-toolchain
+        uses: $/.github/actions/setup-toolchain
       - name: Check tag and get release notes
         run: just release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release-notes.md"
       - name: Pack
