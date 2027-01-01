@@ -5,6 +5,11 @@ glob_matcher: doublestar
 
 pre-commit:
   commands:
+    audit:
+      glob:
+        - "{justfile,lefthook.yml}"
+        - ".github/**"
+      run: just audit
     format-check:
       glob:
         - "{justfile,lefthook.yml}"

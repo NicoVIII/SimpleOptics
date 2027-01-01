@@ -19,6 +19,11 @@
       "version": "0.1.0",
       "resolved": "ghcr.io/nicoviii/devcontainer-features/lefthook@sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55",
       "integrity": "sha256:59840e9efc444a89c8bf3c5bf43df05c36baef265213ef2c23692967937bdc55"
+    },
+    "ghcr.io/nicoviii/devcontainer-features/zizmor:0": {
+      "version": "0.1.0",
+      "resolved": "ghcr.io/nicoviii/devcontainer-features/zizmor@sha256:ed24da9a5dcc2827edee446d96a84a5daaa5ce02870b4386c0da515f9cb96103",
+      "integrity": "sha256:ed24da9a5dcc2827edee446d96a84a5daaa5ce02870b4386c0da515f9cb96103"
     }
   }
 }

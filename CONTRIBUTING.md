@@ -4,7 +4,7 @@
 
 Open the repository in its [devcontainer](https://containers.dev/). It brings every tool, installs the git hook and restores the dependencies on start.
 
-To work without it, install the .NET SDK, Node.js, pnpm, [just](https://just.systems/) and [lefthook](https://lefthook.dev/). [`devcontainer.json`](.devcontainer/devcontainer.json) pins the versions in use. Then run once:
+To work without it, install the .NET SDK, Node.js, pnpm, [just](https://just.systems/), [lefthook](https://lefthook.dev/) and [zizmor](https://docs.zizmor.sh/). [`devcontainer.json`](.devcontainer/devcontainer.json) pins the versions in use. Then run once:
 
 ```sh
 lefthook install
@@ -17,13 +17,14 @@ just restore
 just check
 ```
 
-This checks the formatting, then runs the same tests twice: on .NET and, compiled with Fable, on JavaScript. It has to pass before a change lands. `just` on its own lists the single steps.
+This audits the GitHub Actions and Dependabot configuration for security problems and checks the formatting, then runs the same tests twice: on .NET and, compiled with Fable, on JavaScript. It has to pass before a change lands. `just` on its own lists the single steps.
 
 - **Formatting:** `dotnet fantomas src tests` fixes what the check reports.
+- **Audit:** pin an action to its full commit SHA, with the version in a trailing comment. If a finding has to stay, ignore it on its line, with the reason: `# zizmor: ignore[<audit>] <reason>`.
 - **Pre-commit hook:** runs only the checks your staged files need, so a commit that touches only Markdown runs none.
 - **CI:** runs `just check` on every pull request, with the tool versions from `devcontainer.json`. Changes to `.devcontainer/` also run it inside the devcontainer.
 
-To update the .NET SDK, Node.js, pnpm, just or lefthook, change the version in `devcontainer.json`. CI follows it.
+To update the .NET SDK, Node.js, pnpm, just, lefthook or zizmor, change the version in `devcontainer.json`. CI follows it.
 
 ## Landing a change
 

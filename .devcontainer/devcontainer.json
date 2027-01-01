@@ -14,6 +14,9 @@
         },
         "ghcr.io/nicoviii/devcontainer-features/lefthook:0": {
             "version": "2.3.2"
+        },
+        "ghcr.io/nicoviii/devcontainer-features/zizmor:0": {
+            "version": "1.33.1"
         }
     },
     // Configure tool-specific properties.
