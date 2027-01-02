@@ -28,6 +28,8 @@ To update the .NET SDK, Node.js, pnpm, just, lefthook or zizmor, change the vers
 
 ## Landing a change
 
+Pull requests are accepted at the AI levels 0, R and W, but not X. The [AI policy](https://github.com/NicoVIII/.github/blob/main/AI_POLICY.md) says what that means and how the maintainer works with AI.
+
 1. Work on a branch and open a pull request against `main`. Direct pushes to `main` are blocked.
 2. If users of the package will notice the change, add a line under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md).
 3. The pull request can be merged once the `build` check is green and the branch is up to date with `main`.
